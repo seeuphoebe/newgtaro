@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뉴지타로 - 뉴지랩</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0e0c14;
+    --bg2: #15121f;
+    --bg3: #1c1828;
+    --border: rgba(180,150,255,0.15);
+    --purple: #a78bfa;
+    --purple-light: #c4b5fd;
+    --purple-dark: #7c3aed;
+    --gold: #d4a843;
+    --gold-light: #f0c860;
+    --text: #e8e0f5;
+    --text-muted: #9d8fbf;
+    --text-dim: #5c5278;
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,12,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--purple-light); letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-badge { font-size: 0.75rem; padding: 4px 12px; border: 1px solid var(--border); border-radius: 20px; color: var(--text-muted); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(124,58,237,0.18) 0%, transparent 70%);
+  }
+  .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 500; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 600; line-height: 1.1; color: var(--text); margin-bottom: 1rem; letter-spacing: -0.01em; }
+  .hero-title em { color: var(--purple-light); font-style: italic; }
+  .hero-subtitle { font-size: 1.05rem; color: var(--text-muted); max-width: 480px; margin: 0 auto 0.75rem; font-weight: 300; }
+  .hero-company { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2.5rem; }
+  .hero-company strong { color: var(--purple); font-weight: 500; }
+  .hero-cta { display: inline-block; background: var(--purple-dark); color: #fff; text-decoration: none; padding: 0.75rem 2rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; transition: background 0.2s; }
+  .hero-cta:hover { background: #6d28d9; }
+  .hero-divider { width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, var(--border), transparent); margin: 3rem auto 0; }
+
+  section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; font-weight: 500; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; line-height: 1.2; margin-bottom: 1.25rem; }
+  .section-body { color: var(--text-muted); font-weight: 300; max-width: 600px; line-height: 1.8; }
+
+  .identity-box { margin-top: 2.5rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .id-label { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .id-value { font-size: 1.05rem; font-weight: 500; color: var(--text); }
+  .id-value.accent { color: var(--purple-light); }
+  .id-connector { grid-column: 1 / -1; background: var(--bg3); border: 1px solid rgba(167,139,250,0.2); border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+  .id-connector strong { color: var(--purple-light); font-weight: 500; }
+
+  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .service-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+  .service-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .service-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .service-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+
+  .biz-table { margin-top: 2rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .biz-row { display: grid; grid-template-columns: 140px 1fr; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; align-items: center; font-size: 0.9rem; }
+  .biz-row:last-child { border-bottom: none; }
+  .biz-key { color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.1em; }
+  .biz-val { color: var(--text); }
+
+  footer { border-top: 1px solid var(--border); padding: 2.5rem 2rem; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+  footer a { color: var(--text-dim); text-decoration: none; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text-dim); margin-bottom: 0.5rem; }
+
+  @media (max-width: 600px) {
+    .identity-box { grid-template-columns: 1fr; }
+    .service-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">뉴지<span>타로</span></div>
+  <div class="nav-links">
+    <a href="#about">소개</a>
+    <a href="#service">서비스</a>
+    <a href="#biz">사업자 정보</a>
+    <a href="#contact">문의</a>
+  </div>
+  <div class="nav-badge">뉴지랩 운영</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">뉴지랩이 운영하는 타로 서비스</div>
+  <h1 class="hero-title">당신의 이야기를<br><em>뉴지타로</em>에서</h1>
+  <p class="hero-subtitle">AI와 실제 상담사가 함께하는 타로 상담 서비스</p>
+  <p class="hero-company"><strong>뉴지랩(NewG Lab)</strong>이 개발하고 운영합니다</p>
+  <a href="#service" class="hero-cta">서비스 알아보기</a>
+  <div class="hero-divider"></div>
+</div>
+
+<section id="about">
+  <div class="section-label">브랜드 소개</div>
+  <h2 class="section-title">뉴지랩과 뉴지타로는<br>하나의 사업입니다</h2>
+  <p class="section-body">뉴지타로(NewGtaro)는 뉴지랩(NewG Lab)이 기획·개발·운영하는 타로 상담 서비스 브랜드입니다. 뉴지랩은 사업자 법인명이며, 뉴지타로는 해당 법인이 제공하는 서비스 브랜드명입니다. 두 이름은 동일한 사업체의 법인명과 서비스명을 나타냅니다.</p>
+  <div class="identity-box">
+    <div class="id-item">
+      <div class="id-label">법인(사업자)명</div>
+      <div class="id-value">뉴지랩 (NewG Lab)</div>
+    </div>
+    <div class="id-item">
+      <div class="id-label">서비스 브랜드명</div>
+      <div class="id-value accent">뉴지타로 (NewGtaro)</div>
+    </div>
+    <div class="id-connector">
+      <strong>뉴지타로(NewGtaro)</strong>는 사업자 <strong>뉴지랩(NewG Lab)</strong>이 직접 운영하는 공식 서비스입니다. 카카오 비즈니스 채널 <strong>뉴지타로</strong>는 뉴지랩 명의로 등록된 사업자가 운영하며, 모든 상담 및 서비스 책임은 뉴지랩에 있습니다.
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="section-label">서비스</div>
+  <h2 class="section-title">두 가지 방식의<br>타로 상담</h2>
+  <p class="section-body">뉴지타로는 AI 기반 즉시 상담과 전문 상담사의 1:1 상담을 함께 제공합니다. 고객의 상황에 맞게 원하는 방식을 선택할 수 있습니다.</p>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <div class="service-title">AI 타로 상담</div>
+      <div class="service-desc">언제 어디서나 즉시 이용 가능한 AI 기반 타로 상담. 질문을 입력하면 카드를 뽑아 해석을 제공합니다.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <div class="service-title">전문 상담사 상담</div>
+      <div class="service-desc">경험 있는 실제 타로 상담사와의 1:1 상담. 더 깊고 개인화된 해석과 안내를 받을 수 있습니다.</div>
+    </div>
+  </div>
+</section>
+
+<section id="biz">
+  <div class="section-label">사업자 정보</div>
+  <h2 class="section-title">공식 사업자 정보</h2>
+  <div class="biz-table">
+    <div class="biz-row"><span class="biz-key">상호명</span><span class="biz-val">뉴지랩 (NewG Lab)</span></div>
+    <div class="biz-row"><span class="biz-key">서비스명</span><span class="biz-val">뉴지타로 (NewGtaro)</span></div>
+    <div class="biz-row"><span class="biz-key">대표자</span><span class="biz-val">신시우</span></div>
+    <div class="biz-row"><span class="biz-key">사업자등록번호</span><span class="biz-val">121-53-91240</span></div>
+    <div class="biz-row"><span class="biz-key">이메일</span><span class="biz-val"><a href="mailto:newgnr8tion@gmail.com" style="color:var(--purple-light);text-decoration:none;">newgnr8tion@gmail.com</a></span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">문의</div>
+  <h2 class="section-title">연락하기</h2>
+  <p class="section-body">뉴지타로 서비스 이용 및 뉴지랩 사업 관련 문의는 이메일로 연락주세요.</p>
+  <div style="margin-top:1.5rem;">
+    <a href="mailto:newgnr8tion@gmail.com" style="color:var(--purple-light);font-size:1.1rem;text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.3);padding-bottom:2px;">newgnr8tion@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">뉴지타로 by 뉴지랩</div>
+  <p>사업자등록번호 121-53-91240 · 대표 신시우</p>
+  <p style="margin-top:0.4rem;"><a href="mailto:newgnr8tion@gmail.com">newgnr8tion@gmail.com</a></p>
+  <p style="margin-top:1rem;">&copy; 2024 뉴지랩. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
